@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meme Gallery</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-icons">
+        <span>😂</span>
+        <span>🔥</span>
+        <span>⭐</span>
+        <span>🎓</span>
+        <span>💻</span>
+    </div>
+
+    <div class="container">
+        <header class="header">
+            <div class="logo">😂</div>
+            <div>
+                <h1>Meme Gallery</h1>
+                <p>Додавай меми, сортуй їх за категоріями та видаляй зайве</p>
+            </div>
+        </header>
+
+        <section class="panel add-panel">
+            <div class="panel-title">
+                <span class="icon-box">➕</span>
+                <h2>Додати новий мем</h2>
+            </div>
+
+            <div class="form">
+                <input type="text" id="title" placeholder="Назва мему">
+                <input type="text" id="imageUrl" placeholder="Посилання на картинку .jpg / .png / .webp">
+
+                <select id="category">
+                    <option value="school">🎓 Школа</option>
+                    <option value="programming">💻 Програмування</option>
+                    <option value="animals">🐱 Тварини</option>
+                    <option value="other">⭐ Інше</option>
+                </select>
+
+                <button class="add-btn" onclick="addMeme()">Додати мем</button>
+            </div>
+        </section>
+
+        <section class="panel filter-panel">
+            <div class="panel-title">
+                <span class="icon-box">🔎</span>
+                <h2>Категорії</h2>
+            </div>
+
+            <div class="filters">
+                <div class="tabs">
+                    <button class="tab active" data-category="all" onclick="setCategory('all')">🔥 Всі</button>
+                    <button class="tab" data-category="school" onclick="setCategory('school')">🎓 Школа</button>
+                    <button class="tab" data-category="programming" onclick="setCategory('programming')">💻 Програмування</button>
+                    <button class="tab" data-category="animals" onclick="setCategory('animals')">🐱 Тварини</button>
+                    <button class="tab" data-category="other" onclick="setCategory('other')">⭐ Інше</button>
+                </div>
+
+                <select id="sort" onchange="loadMemes()">
+                    <option value="new">Нові спочатку</option>
+                    <option value="old">Старі спочатку</option>
+                </select>
+            </div>
+        </section>
+
+        <div id="emptyState" class="empty-state">
+            <div>🖼️</div>
+            <h3>Поки що мемів немає</h3>
+            <p>Додай перший мем через форму вище</p>
+        </div>
+
+        <main id="gallery" class="gallery"></main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
